@@ -79,3 +79,4 @@ docs/2027-*.org
 # Test + agent run artifacts
 .coverage
 .pi-subagents/
+test.log
