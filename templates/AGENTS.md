@@ -22,6 +22,16 @@ catalogs live in `docs/agent-ops.md`.
 - Treat `scratch/` as gitignored throwaway space, not project code.
 - Skills: `/j-browser` `/j-worktree` (container); `/h-save` `/h-resume` `/h-next` `/h-research` (host).
 
+## Web Page Content
+
+- Page → text: use the built-in fetch tool when available (Pi: `fetch_content`, which falls back to Crawl4AI). Agents without one POST to `$CRAWL4AI_URL/md` with `f: "fit"` and bearer `$CRAWL4AI_API_TOKEN`:
+
+```bash
+curl -s -X POST "$CRAWL4AI_URL/md" -H "Authorization: Bearer $CRAWL4AI_API_TOKEN" -H 'Content-Type: application/json' -d '{"url": "URL", "f": "fit"}'
+```
+
+Response is flat: `.markdown` gated by `.success`. Discovery (finding URLs) is separate (`web_search` / SearXNG).
+
 ## Communication and Planning
 
 - Assume the user is an experienced developer. Be direct and skip filler.
