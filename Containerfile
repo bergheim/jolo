@@ -90,6 +90,7 @@ RUN apk update && apk add --no-cache \
     yamllint \
     util-linux-misc \
     yq \
+    yt-dlp \
     poppler-utils \
     zoxide \
     zsh \
