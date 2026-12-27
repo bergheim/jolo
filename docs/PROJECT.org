@@ -37,7 +37,7 @@ create, up, down, attach, tree (worktrees), spawn (parallel agents), destroy, pr
 - =.devcontainer/devcontainer.json= — container config with agent credentials
 - =AGENTS.md= / =CLAUDE.md= — agent instructions
 - =.pre-commit-config.yaml= — language-appropriate linting
-- Skills: host =~/.agents/host-skills= and =templates/skills/= (mounted at =~/.agents/jolo-skills=) are unioned at =~/.agents/skills= by the entrypoint, with jolo winning on name clash. =templates/skills= is container-only (~j-worktree~, ~j-browser~); generic session/research skills live on the host as ~h-~. Page-to-text guidance lives in =templates/AGENTS.md=, not in a skill.
+- Skills: host =~/.agents/skills= is mounted at =~/.agents/host-skills= and =templates/skills/= at =~/.agents/jolo-skills=; the entrypoint unions both at =~/.agents/skills=, with jolo winning on name clash. =templates/skills= is container-only (~j-worktree~, ~j-browser~); generic session/research skills live on the host as ~h-~. Page-to-text guidance lives in =templates/AGENTS.md=, not in a skill.
 - Language-specific scaffolds (Go, Python, TypeScript, Rust, Elixir)
 
 ** Credential Flow
