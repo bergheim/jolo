@@ -98,8 +98,7 @@ RUN apk update && apk add --no-cache \
     postgresql-client \
     postgresql-contrib \
     postgresql-pgvector \
-    # Tools that were manually installed in Wolfi
-    ansible-lint \
+    # ansible-lint comes from uv below: Alpine edge's package is stuck on python3~3.14
     # pi-lens prose/spell checkers; without them it reports no file as clean
     typos \
     vale \
@@ -237,12 +236,13 @@ RUN mkdir -p $HOME/.local/bin && \
     # uv tool installs share one lock; parallel ones time out on slow runners.
     # apk's ast-grep is ancient (0.28.1); PyPI ships current musllinux wheels
     { (uv tool install ruff && uv tool install ty && uv tool install pre-commit && \
-       uv tool install open-terminal && uv tool install ast-grep-cli) & pids="$pids $!"; } && \
+       uv tool install open-terminal && uv tool install ast-grep-cli && \
+       uv tool install ansible-lint) & pids="$pids $!"; } && \
     # pi-lens auto-installs the manylinux opengrep, a PyInstaller bundle that
     # crashes on musl; a PATH binary named opengrep pre-empts that download
     { (curl -fsSL -o $HOME/.local/bin/opengrep https://github.com/opengrep/opengrep/releases/download/v1.30.0/opengrep_musllinux_x86 && chmod +x $HOME/.local/bin/opengrep) & pids="$pids $!"; } && \
-    # marksman (markdown LSP) has no apk; the self-contained release runs on musl
-    { (mise use -g marksman@latest && ln -sf "$(mise which marksman)" $HOME/.local/bin/marksman) & pids="$pids $!"; } && \
+    # marksman (markdown LSP) has no apk; fetch the musl asset directly (mise picks the glibc one)
+    { (curl -fsSL -o $HOME/.local/bin/marksman https://github.com/artempyanykh/marksman/releases/latest/download/marksman-linux-musl-x64 && chmod +x $HOME/.local/bin/marksman) & pids="$pids $!"; } && \
     for p in $pids; do wait "$p" || exit 1; done && \
     opengrep --version && marksman --version && \
     curl -fsSL https://claude.ai/install.sh | bash && \
